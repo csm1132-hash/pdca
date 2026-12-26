@@ -94,6 +94,11 @@ header.page { display: flex; flex-wrap: wrap; align-items: center; justify-conte
 @media (hover: hover) {
   .tools { opacity: 0; transition: opacity .12s ease-out; }
   .card:hover .tools, .card:has(:focus-visible) .tools { opacity: 1; }
+  /* 일정 카드의 완료, 하루 이동 버튼. 날짜 줄에 겹쳐 두어 카드 높이가 변하지 않는다 */
+  .pcard { container-type: inline-size; } .when { position: relative; min-height: 20px; }
+  .act { opacity: 0; transition: opacity .12s ease-out; } .when .act { position: absolute; right: 0; top: 0; }
+  .pcard:hover .act, .pcard:has(:focus-visible) .act { opacity: 1; }
+  @container (max-width: 172px) { .pcard:hover .when:has(.act) .date, .pcard:has(:focus-visible) .when:has(.act) .date { opacity: 0; } }
 }
 .empty { padding: 16px; color: var(--on-variant); }
 .put { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 99px; background: var(--primary); color: #fff; white-space: nowrap; }

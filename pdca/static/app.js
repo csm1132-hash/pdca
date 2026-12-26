@@ -133,11 +133,12 @@ function planner() {
   const card = (t) => {
     const u = urgency(t), isDone = t.status === 'done', moved = t.status === 'carried';
     return h('div', { class: 'pcard', draggable: String(!moved), ondragstart: (e) => { e.dataTransfer.setData('text/plain', String(t.id)); e.dataTransfer.effectAllowed = 'move'; } },
-      h('div', 'row tight wrap', !moved && h('button', { class: `tick ${isDone ? 'on' : ''}`, 'aria-label': `${t.title} ${isDone ? '완료 해제' : '완료 처리'}`, 'data-k': `tick-${t.id}`,
-        onclick: () => act('task/update', { id: t.id, status: isDone ? 'doing' : 'done' }, isDone ? '진행중으로 되돌렸습니다.' : '완료 처리했습니다.') }, icon(isDone ? 'check_circle' : 'radio_button_unchecked')),
-        isDone ? badge('완료', 'done') : moved ? badge('이월', 'carried') : badge(u.text, u.cls)),
+      // 완료 버튼은 상태 표시 오른쪽에 두어, 숨어 있을 때 왼쪽이 비어 보이지 않게 한다
+      h('div', 'row between tight', isDone ? badge('완료', 'done') : moved ? badge('이월', 'carried') : badge(u.text, u.cls),
+        !moved && h('button', { class: `tick act ${isDone ? 'on' : ''}`, title: isDone ? '완료 해제' : '완료 처리', 'aria-label': `${t.title} ${isDone ? '완료 해제' : '완료 처리'}`, 'data-k': `tick-${t.id}`,
+          onclick: () => act('task/update', { id: t.id, status: isDone ? 'doing' : 'done' }, isDone ? '진행중으로 되돌렸습니다.' : '완료 처리했습니다.') }, icon(isDone ? 'check_circle' : 'radio_button_unchecked'))),
       h('button', { class: `open label ${isDone ? 'struck' : ''}`, 'data-k': `open-${t.id}`, onclick: () => taskModal(t.week === S.week.start ? 'result' : 'plan', t) }, t.title),
-      h('div', 'row between tight wrap', h('span', 'mono label muted', span(t, '–')), !moved && !isDone && h('div', 'row tight', [-1, 1].map((n) => h('button', { class: 'shift mono label', 'aria-label': `${t.title} 마감일 하루 ${n < 0 ? '당기기' : '미루기'}`, 'data-k': `shift${n}-${t.id}`, onclick: () => move(addDays(t.due, n), t) }, n < 0 ? '-1일' : '+1일')))));
+      h('div', 'row between tight wrap when', h('span', 'mono label muted date', span(t, '–')), !moved && !isDone && h('div', 'row tight act', [-1, 1].map((n) => h('button', { class: 'shift mono label', 'aria-label': `${t.title} 마감일 하루 ${n < 0 ? '당기기' : '미루기'}`, 'data-k': `shift${n}-${t.id}`, onclick: () => move(addDays(t.due, n), t) }, n < 0 ? '-1일' : '+1일')))));
   };
   return h('section', { class: 'panel week', 'aria-labelledby': 'h-plan' },
     h('div', 'row between wrap', h('div', 'row wrap', icon('calendar_month'), h('h2', { class: 'headline', id: 'h-plan' }, '업무 일정표 · 플래너'), h('span', 'count mono label', shown.length),
