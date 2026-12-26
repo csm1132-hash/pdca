@@ -50,6 +50,6 @@
 - 메일 분류 채점: `python -X utf8 tools/evaluate_mail.py dev`
 - 분류 기준: `rules/mail_rules.json`을 고치고 `python -X utf8 tools/make_criteria_doc.py`로 기준서를 갱신합니다.
 - 배포 zip: `python -X utf8 tools/make_release.py`. 인터넷 없이 설치하려면 `--wheels 3.11 3.13`처럼 Python 버전을 적습니다.
-- 웹 버전: `python -X utf8 tools/make_web.py`로 만들고 `vercel deploy build/web --prod`로 올립니다.
+- 웹 버전: `python -X utf8 tools/make_web.py`로 만들고 `vercel deploy build/web --prod`로 올립니다. 푸시만으로는 웹이 바뀌지 않습니다. Vercel 프로젝트를 GitHub 저장소에 연결하면 소스 폴더가 웹 화면을 덮어쓰니 연결하지 마세요.
 - Outlook 연결(다음 단계): `pdca/mail_source.py`와 같은 형식의 클래스를 만들고 `Store.source()`에서 고릅니다.
 - 글꼴(Noto Sans KR, IBM Plex Mono)은 OFL, 아이콘(Material Symbols)은 Apache 2.0 라이선스입니다.
