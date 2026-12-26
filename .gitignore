@@ -1,0 +1,5 @@
+data/
+output/
+templates/user.pptx
+__pycache__/
+dist/

@@ -1,0 +1,1096 @@
+[
+ {
+  "id": "r01",
+  "conversation": "c09",
+  "direction": "recv",
+  "day": 0,
+  "time": "08:30",
+  "from": "정보보안팀 <security@example.com>",
+  "to": [
+   "전 임직원 <all@example.com>"
+  ],
+  "cc": [],
+  "subject": "[필수] 하반기 정보보안 교육 이수 안내",
+  "body": "임직원 여러분께 안내드립니다.\n\n하반기 정보보안 교육은 전 임직원 필수 과정입니다.\n사내 교육 사이트에서 {k11}까지 이수를 완료해 주시기 바랍니다.\n미이수 시 사내 시스템 접속이 제한될 수 있습니다.\n\n정보보안팀",
+  "expect": {
+   "decision": "plan",
+   "purpose": "notice",
+   "topic": "admin",
+   "due": 11
+  },
+  "note": "전체 공지지만 나에게도 기한 있는 행동을 요구"
+ },
+ {
+  "id": "r02",
+  "conversation": "c01",
+  "direction": "recv",
+  "day": 0,
+  "time": "09:12",
+  "from": "박도현 <dohyun.park@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "방열 구조별 온도 측정 데이터 제출 요청",
+  "body": "길동님, 안녕하세요. 기구파트 박도현입니다.\n\n방열 구조 A/B/C안별 패널 온도 측정 데이터를 수요일({d2})까지 제출해 주시기 바랍니다.\n양식은 지난번과 같은 엑셀 파일을 쓰시면 됩니다.\n\n감사합니다.\n박도현 드림",
+  "expect": {
+   "decision": "plan",
+   "purpose": "submit",
+   "topic": "thermal",
+   "due": 2
+  },
+  "note": "쉬움: To 직접 요청 + 요일과 날짜가 일치"
+ },
+ {
+  "id": "r03",
+  "conversation": "c02",
+  "direction": "recv",
+  "day": 0,
+  "time": "10:05",
+  "from": "강예린 <yerin.kang@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "subject": "선행 제품 목표 사양서 검토 요청드립니다",
+  "body": "안녕하세요, 길동님. 상품기획 강예린입니다.\n\n선행 모니터 목표 사양서의 기획 쪽 초안을 첨부드립니다.\n이번 버전에서 달라진 부분은 아래와 같습니다.\n\n1. 최대 휘도 목표를 두 단계로 나눔\n2. 주사율은 기본안과 도전안을 병기\n3. 두께 목표는 기구파트 의견을 받아 완화\n4. 소비전력은 아직 미정(회로파트 산출 중)\n\n이 중 1번과 2번이 패널 기술로 가능한 수준인지 검토해 주시고, 의견을 다음 주 화요일까지 부탁드립니다.\n사양 확정 회의는 {k10}에 잡혀 있어서 그 전에 정리하려고 합니다.\n\n감사합니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "review",
+   "topic": "product",
+   "due": 8
+  },
+  "note": "날짜 2개: 회의일(10)이 아니라 의견 기한(8)이 정답"
+ },
+ {
+  "id": "r04",
+  "conversation": "c03",
+  "direction": "recv",
+  "day": 0,
+  "time": "11:20",
+  "from": "김서준 <seojun.kim@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "정우진 <woojin.jung@example.com>",
+   "최지안 <jian.choi@example.com>"
+  ],
+  "cc": [],
+  "subject": "고주사율 기술 점검 회의 안내 및 자료 요청",
+  "body": "각 담당자께,\n\n고주사율 구동 기술 점검 회의를 {k9} 오전 10시, 3층 회의실에서 진행합니다.\n각자 담당 항목 현황을 2장 이내로 정리해서 {d7}까지 저에게 보내 주세요. 제가 취합하겠습니다.\n\n- 홍길동: 패널 응답속도\n- 정우진: 구동 회로 발열\n- 최지안: 화질 평가 계획\n\n김서준",
+  "expect": {
+   "decision": "plan",
+   "purpose": "submit",
+   "topic": "panel",
+   "due": 7
+  },
+  "note": "회의일(9)과 자료 제출일(7)이 함께 있음. 먼저 할 행동은 자료 제출"
+ },
+ {
+  "id": "s01",
+  "conversation": "c34",
+  "direction": "sent",
+  "day": 0,
+  "time": "13:25",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "오민재 <minjae.oh@example.com>"
+  ],
+  "cc": [],
+  "subject": "저반사 필름 추가 시편 요청",
+  "body": "민재님, 안녕하세요.\n저반사 필름 B타입 시편 5장을 추가로 보내 주실 수 있을까요?\n가능하시면 이번 주 목요일까지 받아 보고 싶습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "ask",
+   "topic": "vendor",
+   "due": null
+  },
+  "note": "쉬움: 남에게 요청만 한 발신"
+ },
+ {
+  "id": "r05",
+  "conversation": "c27",
+  "direction": "recv",
+  "day": 0,
+  "time": "15:36",
+  "from": "김서준 <seojun.kim@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "정우진 <woojin.jung@example.com>",
+   "최지안 <jian.choi@example.com>"
+  ],
+  "cc": [],
+  "subject": "내년도 과제 예산 집행 계획 제출",
+  "body": "내년도 선행 과제 예산 집행 계획을 월말까지 제출해 주세요.\n재료비와 외주비를 구분해서 작성하시면 됩니다.\n\n김서준",
+  "expect": {
+   "decision": "plan",
+   "purpose": "submit",
+   "topic": "project",
+   "due": null
+  },
+  "note": "'월말'은 규칙에 따라 due=null"
+ },
+ {
+  "id": "s02",
+  "conversation": "c41",
+  "direction": "sent",
+  "day": 0,
+  "time": "16:50",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "정우진 <woojin.jung@example.com>",
+   "최지안 <jian.choi@example.com>"
+  ],
+  "cc": [],
+  "subject": "고온 시험 협의 시간",
+  "body": "두 분, 고온 시험 조건 협의를 수요일 14시에 하려고 했는데 제가 그 시간이 어렵게 됐습니다.\n목요일 10시나 16시 중에 언제가 괜찮으세요?",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "schedule",
+   "topic": "evaluation",
+   "due": null
+  },
+  "note": "시간 조율만 하는 발신"
+ },
+ {
+  "id": "r06",
+  "conversation": "c10",
+  "direction": "recv",
+  "day": 1,
+  "time": "08:45",
+  "from": "총무팀 <ga@example.com>",
+  "to": [
+   "전 임직원 <all@example.com>"
+  ],
+  "cc": [],
+  "subject": "지하주차장 바닥 공사 안내",
+  "body": "안녕하세요. 총무팀입니다.\n{d3}부터 {d5}까지 지하 2층 주차장 바닥 공사가 진행됩니다.\n해당 기간에는 지하 1층과 외부 주차장을 이용해 주시기 바랍니다.\n불편을 드려 죄송합니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "notice",
+   "topic": "admin",
+   "due": null
+  },
+  "note": "쉬움: 단순 공지. 날짜와 '이용해 주시기 바랍니다'가 있지만 할 일은 아님"
+ },
+ {
+  "id": "s03",
+  "conversation": "c02",
+  "direction": "sent",
+  "day": 1,
+  "time": "09:10",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "강예린 <yerin.kang@example.com>"
+  ],
+  "cc": [
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "subject": "RE: 선행 제품 목표 사양서 검토 요청드립니다",
+  "body": "예린님, 사양서 잘 받았습니다.\n휘도 항목은 확인할 데이터가 있어서 다음 주 화요일까지 검토 의견 드리겠습니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "answer",
+   "topic": "product",
+   "due": 8
+  },
+  "note": "받았다는 답장이지만 기한 있는 약속이 있음"
+ },
+ {
+  "id": "r07",
+  "conversation": "c04",
+  "direction": "recv",
+  "day": 1,
+  "time": "09:30",
+  "from": "윤태오 <taeo.yoon@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "[승인요청] 저반사 필름 샘플 구매 품의",
+  "body": "길동님, 저반사 필름 샘플 3종 구매 품의를 올렸습니다.\n기술 검토자로 지정되어 있으니 내일까지 승인 부탁드립니다.\n승인이 늦어지면 이번 주 발주가 어렵습니다.\n\n구매팀 윤태오",
+  "expect": {
+   "decision": "plan",
+   "purpose": "approve",
+   "topic": "vendor",
+   "due": 2
+  },
+  "note": "쉬움: 화요일 메일의 '내일' = 수요일(2)"
+ },
+ {
+  "id": "r08",
+  "conversation": "c05",
+  "direction": "recv",
+  "day": 1,
+  "time": "10:42",
+  "from": "오민재 <minjae.oh@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [
+   "윤태오 <taeo.yoon@example.com>"
+  ],
+  "subject": "고주사율 패널 샘플 수량 확인 부탁드립니다",
+  "body": "안녕하세요. 패널 협력사 오민재입니다.\n\n요청하신 고주사율 샘플의 수량이 8장인지 10장인지 회신 부탁드립니다.\n목요일까지 알려 주시면 다음 로트에 포함하겠습니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "reply",
+   "topic": "vendor",
+   "due": 3
+  },
+  "note": "쉬움: 확인·회신 요청"
+ },
+ {
+  "id": "s04",
+  "conversation": "c33",
+  "direction": "sent",
+  "day": 1,
+  "time": "11:52",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "최지안 <jian.choi@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: 휘도 균일도 데이터 문의",
+  "body": "지안님, 문의하신 휘도 균일도 데이터는 아직 정리 전입니다.\n금요일까지 보내드리겠습니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "answer",
+   "topic": "evaluation",
+   "due": 4
+  },
+  "note": "미래형 발신: 아직 하지 않은 약속"
+ },
+ {
+  "id": "r09",
+  "conversation": "c16",
+  "direction": "recv",
+  "day": 1,
+  "time": "13:40",
+  "from": "한지호 <jiho.han@example.com>",
+  "to": [
+   "박도현 <dohyun.park@example.com>"
+  ],
+  "cc": [
+   "홍길동 <me@example.com>",
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "subject": "박리 불량 시료 단면 사진 요청",
+  "body": "도현님, 지난주 박리 불량 시료의 단면 사진을 목요일까지 보내 주시기 바랍니다.\n원인 분석 보고서에 넣을 예정입니다. 관련 부서는 참조로 넣었습니다.\n\n품질팀 한지호",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "submit",
+   "topic": "quality",
+   "due": null
+  },
+  "note": "Cc이고 요청 대상은 박도현"
+ },
+ {
+  "id": "r10",
+  "conversation": "c06",
+  "direction": "recv",
+  "day": 1,
+  "time": "14:15",
+  "from": "최지안 <jian.choi@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "추가 평가 관련",
+  "body": "길동님, 지난주에 부탁드렸던 저계조 균일도 추가 평가는 진행 안 하셔도 될 것 같습니다.\n다른 라인에서 같은 조건으로 측정한 데이터를 받았습니다.\n번거롭게 해 드려 죄송합니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "change",
+   "topic": "evaluation",
+   "due": null
+  },
+  "note": "함정: '부탁드렸던 평가'가 나오지만 요청 철회"
+ },
+ {
+  "id": "s05",
+  "conversation": "c37",
+  "direction": "sent",
+  "day": 1,
+  "time": "15:14",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "정우진 <woojin.jung@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: 피크 휘도 구동 시간 문의",
+  "body": "우진님, 문의하신 내용 답변드립니다.\n\n피크 휘도는 화면의 3% 영역 기준으로 최대 60초까지 유지했습니다.\n그 이후에는 전류 제한이 걸려 약 15% 낮아집니다.\n측정 조건은 첨부 파일 두 번째 시트에 있습니다.",
+  "expect": {
+   "decision": "done",
+   "purpose": "answer",
+   "topic": "circuit",
+   "due": null
+  },
+  "note": "쉬움: 내용이 있는 질의 답변을 마침"
+ },
+ {
+  "id": "r11",
+  "conversation": "c07",
+  "direction": "recv",
+  "day": 1,
+  "time": "16:10",
+  "from": "김서준 <seojun.kim@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "강예린 <yerin.kang@example.com>",
+   "정우진 <woojin.jung@example.com>"
+  ],
+  "cc": [],
+  "subject": "[일정 변경] 선행 과제 중간 점검",
+  "body": "수요일로 안내드렸던 선행 과제 중간 점검은 임원 일정 때문에 다음 주 월요일({d7}) 15시로 옮깁니다.\n장소는 그대로입니다. 참석자분들은 일정표 수정 바랍니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "change",
+   "topic": "project",
+   "due": 7
+  },
+  "note": "내 일정이 바뀐 안내. 옛 날짜(수요일)를 기한으로 잡으면 오답"
+ },
+ {
+  "id": "s06",
+  "conversation": "c39",
+  "direction": "sent",
+  "day": 1,
+  "time": "17:08",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "오민재 <minjae.oh@example.com>"
+  ],
+  "cc": [
+   "윤태오 <taeo.yoon@example.com>"
+  ],
+  "subject": "봉지층 시편 입고 확인",
+  "body": "민재님, 보내 주신 봉지층 시편은 오늘 입고 완료되었습니다.\n그런데 성적서가 빠져 있어서요. 메일로 따로 보내 주시면 감사하겠습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "ask",
+   "topic": "vendor",
+   "due": null
+  },
+  "note": "완료 단어는 입고. 핵심은 상대에게 하는 요청"
+ },
+ {
+  "id": "r12",
+  "conversation": "c19",
+  "direction": "recv",
+  "day": 1,
+  "time": "17:30",
+  "from": "노은우 <eunwoo.noh@example.com>",
+  "to": [
+   "선행개발팀 <adv-dev@example.com>"
+  ],
+  "cc": [],
+  "subject": "항온항습 챔버 정기 점검 결과",
+  "body": "안녕하세요, 실험실 관리 담당 노은우입니다.\n2호 챔버 정기 점검이 완료되었습니다. 오늘 18시부터 정상 사용 가능합니다.\n온도 센서를 교체했으며 교정 성적서는 장비 옆에 비치했습니다.\n별도 조치는 필요 없습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "share",
+   "topic": "evaluation",
+   "due": null
+  },
+  "note": "완료 단어는 상대의 완료. 조치 불필요 명시"
+ },
+ {
+  "id": "r13",
+  "conversation": "c20",
+  "direction": "recv",
+  "day": 1,
+  "time": "18:12",
+  "from": "Daniel Reed <daniel.reed@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "subject": "Luminance data for the 240 Hz panel",
+  "body": "Hi Gildong,\n\nThanks for the update last week. Could you send me the measured luminance data for the high refresh rate panel by Thursday?\nA simple spreadsheet is fine. I need it for our joint review material.\n\nBest regards,\nDaniel Reed",
+  "expect": {
+   "decision": "plan",
+   "purpose": "submit",
+   "topic": "panel",
+   "due": 3
+  },
+  "note": "쉬움: 영어 자료 요청, by Thursday = 3"
+ },
+ {
+  "id": "r14",
+  "conversation": "c01",
+  "direction": "recv",
+  "day": 2,
+  "time": "09:05",
+  "from": "박도현 <dohyun.park@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: 방열 구조별 온도 측정 데이터 제출 요청",
+  "body": "길동님, 월요일에 요청드린 자료를 아직 못 받은 것 같아 다시 메일 드립니다.\n오늘 중으로는 받아야 해석팀에 넘길 수 있습니다. 확인 부탁드려요.\n\n박도현 드림\n\n-----Original Message-----\nFrom: 박도현\nSent: {k0}\nTo: 홍길동\nSubject: 방열 구조별 온도 측정 데이터 제출 요청\n\n방열 구조 A/B/C안별 패널 온도 측정 데이터를 수요일({d2})까지 제출해 주시기 바랍니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "submit",
+   "topic": "thermal",
+   "due": 2
+  },
+  "note": "같은 대화의 독촉. '확인 부탁'이지만 실제 요구는 자료 제출, 기한은 오늘(2)"
+ },
+ {
+  "id": "s07",
+  "conversation": "c36",
+  "direction": "sent",
+  "day": 2,
+  "time": "09:48",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "Mia Laurent <mia.laurent@example.com>"
+  ],
+  "cc": [],
+  "subject": "Question on the encapsulation sample",
+  "body": "Hi Mia,\n\nCould you let me know the thickness of the encapsulation layer in the sample you sent?\nAlso, please share the test conditions if you have them.\n\nThanks,\nGildong",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "ask",
+   "topic": "panel",
+   "due": null
+  },
+  "note": "쉬움: 영어 문의 발신. 상대가 할 일"
+ },
+ {
+  "id": "r15",
+  "conversation": "c25",
+  "direction": "recv",
+  "day": 2,
+  "time": "10:26",
+  "from": "김서준 <seojun.kim@example.com>",
+  "to": [
+   "박도현 <dohyun.park@example.com>",
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "방열 시트 도면 수정 건",
+  "body": "도현님, 방열 시트 도면에서 체결부 위치를 2mm 안쪽으로 수정해 주시고 금요일까지 재배포 부탁드립니다.\n길동님은 온도 측정 위치가 바뀔 수 있으니 참고만 해 주세요.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "task",
+   "topic": "thermal",
+   "due": null
+  },
+  "note": "To에 있지만 요청은 다른 사람에게 하고 나는 '참고만'"
+ },
+ {
+  "id": "s08",
+  "conversation": "c25",
+  "direction": "sent",
+  "day": 2,
+  "time": "10:41",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "cc": [
+   "박도현 <dohyun.park@example.com>"
+  ],
+  "subject": "RE: 방열 시트 도면 수정 건",
+  "body": "넵 확인했습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "answer",
+   "topic": "thermal",
+   "due": null
+  },
+  "note": "쉬움: 짧은 응답"
+ },
+ {
+  "id": "s09",
+  "conversation": "c04",
+  "direction": "sent",
+  "day": 2,
+  "time": "10:55",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "윤태오 <taeo.yoon@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: [승인요청] 저반사 필름 샘플 구매 품의",
+  "body": "태오님, 기술 검토 의견 입력하고 승인 처리했습니다.\n3종 모두 규격에 문제없습니다.",
+  "expect": {
+   "decision": "done",
+   "purpose": "decide",
+   "topic": "vendor",
+   "due": null
+  },
+  "note": "쉬움: 승인 요청에 대한 처리 완료 통보"
+ },
+ {
+  "id": "r16",
+  "conversation": "c08",
+  "direction": "recv",
+  "day": 2,
+  "time": "11:33",
+  "from": "임수아 <sua.lim@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "이하윤 <hayun.lee@example.com>"
+  ],
+  "cc": [],
+  "subject": "특허 정기 세미나 취소 안내",
+  "body": "안녕하세요, 특허팀 임수아입니다.\n이번 주 금요일에 예정된 특허 정기 세미나는 강사 사정으로 취소되었습니다.\n참석 회신을 주신 분들께 양해 부탁드리며, 다음 회차는 별도로 안내드리겠습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "change",
+   "topic": "patent",
+   "due": null
+  },
+  "note": "쉬움: 취소 안내. '참석', '부탁드리며', '금요일'에 끌리면 오답"
+ },
+ {
+  "id": "r17",
+  "conversation": "c11",
+  "direction": "recv",
+  "day": 2,
+  "time": "13:02",
+  "from": "전자결재 시스템 <noreply@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "[전자결재] 문서가 최종 승인되었습니다",
+  "body": "본 메일은 시스템에서 자동으로 발송된 메일입니다.\n\n문서명: 소모품 구입 신청서\n기안자: 홍길동\n상태: 최종 승인 완료\n\n상세 내용은 전자결재 시스템에서 확인하시기 바랍니다.\n본 메일은 발신 전용으로 회신되지 않습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "auto",
+   "topic": "admin",
+   "due": null
+  },
+  "note": "쉬움: 자동 발송. '승인', '확인하시기 바랍니다'는 요청이 아님"
+ },
+ {
+  "id": "r18",
+  "conversation": "c26",
+  "direction": "recv",
+  "day": 2,
+  "time": "14:02",
+  "from": "임수아 <sua.lim@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "선행 특허 조사 결과 송부 및 의견 요청",
+  "body": "안녕하세요. 특허팀 임수아입니다.\n\n의뢰하신 저반사 적층 구조 선행 특허 조사가 완료되어 결과를 첨부합니다.\n관련도가 높은 5건의 청구항에 대해 당사 구조와의 차이점 의견을 {d10}까지 주시면 출원 전략에 반영하겠습니다.\n출원 마감은 {k18}입니다.\n\n감사합니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "review",
+   "topic": "patent",
+   "due": 10
+  },
+  "note": "'완료되어'와 출원 마감(18)이 함정. 내 기한은 10"
+ },
+ {
+  "id": "r19",
+  "conversation": "c13",
+  "direction": "recv",
+  "day": 2,
+  "time": "15:20",
+  "from": "이하윤 <hayun.lee@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "저반사 필름 후보 관련해서요",
+  "body": "길동님, 비교 평가 잘 진행되고 계신가요?\n혹시 어제 들어온 D 후보도 이번 비교에 같이 넣어서 봐 주시는 게 가능하실까요?\n시편은 제 자리 옆 보관함에 있습니다.\n\n이하윤",
+  "expect": {
+   "decision": "plan",
+   "purpose": "task",
+   "topic": "evaluation",
+   "due": null
+  },
+  "note": "간접 요청 '가능하실까요?' = 추가 평가 수행 요청, 기한 없음"
+ },
+ {
+  "id": "s10",
+  "conversation": "c01",
+  "direction": "sent",
+  "day": 2,
+  "time": "16:40",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "박도현 <dohyun.park@example.com>"
+  ],
+  "cc": [
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "subject": "RE: 방열 구조별 온도 측정 데이터 제출 요청",
+  "body": "도현님, 늦어서 죄송합니다.\n방열 구조 A/B/C안별 패널 온도 측정을 마쳤고 결과 파일을 첨부드립니다.\nB안이 최고 온도 기준으로 가장 낮았습니다.\n\n홍길동 드림",
+  "expect": {
+   "decision": "done",
+   "purpose": "deliver",
+   "topic": "thermal",
+   "due": null
+  },
+  "note": "쉬움: 업무 연결: 방열 구조별 패널 온도 측정 완료"
+ },
+ {
+  "id": "r20",
+  "conversation": "c17",
+  "direction": "recv",
+  "day": 2,
+  "time": "16:48",
+  "from": "김서준 <seojun.kim@example.com>",
+  "to": [
+   "정우진 <woojin.jung@example.com>"
+  ],
+  "cc": [
+   "홍길동 <me@example.com>"
+  ],
+  "subject": "고온 구동 시험 준비 건",
+  "body": "우진님, 고온 구동 시험용 보드 2장 준비해 주세요. 일정은 우진님이 잡으시면 됩니다.\n\n그리고 길동님은 시험에 쓸 패널 시료 4장을 금요일까지 골라서 실험실에 전달 부탁드립니다.\n\n김서준",
+  "expect": {
+   "decision": "plan",
+   "purpose": "task",
+   "topic": "panel",
+   "due": 4
+  },
+  "note": "Cc지만 본문 후반에 길동님을 지목"
+ },
+ {
+  "id": "r21",
+  "conversation": "c23",
+  "direction": "recv",
+  "day": 2,
+  "time": "17:55",
+  "from": "최지안 <jian.choi@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "잔상시료 3번",
+  "body": "길동님 잔상시료3번 측정값이 좀 튀는데 내일오전까지 다시 재주실수있나요? 조건은 저번이랑 똑같이 하시면되요",
+  "expect": {
+   "decision": "plan",
+   "purpose": "task",
+   "topic": "evaluation",
+   "due": 3
+  },
+  "note": "띄어쓰기·맞춤법 오류 + 간접 요청. 수요일의 내일 = 3"
+ },
+ {
+  "id": "s11",
+  "conversation": "c31",
+  "direction": "sent",
+  "day": 2,
+  "time": "18:05",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "cc": [],
+  "subject": "잔상 평가 보고서 진행 상황",
+  "body": "팀장님, OLED 잔상 평가 결과 보고서는 현재 70% 정도 작성했습니다.\n데이터 정리는 끝났고 고찰 부분을 쓰고 있습니다.",
+  "expect": {
+   "decision": "doing",
+   "purpose": "progress",
+   "topic": "evaluation",
+   "due": null
+  },
+  "note": "쉬움: 업무 연결: 보고서 작성 진행 중. '끝났고'는 일부만 해당"
+ },
+ {
+  "id": "r22",
+  "conversation": "c12",
+  "direction": "recv",
+  "day": 3,
+  "time": "07:30",
+  "from": "디스플레이 기술 레터 <newsletter@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "[주간 레터] 발광 재료 수명 개선 연구 동향 외 4건",
+  "body": "이번 주 주요 소식\n- 청색 발광 재료 수명 개선 연구 동향\n- 모니터용 패널 고주사율 경쟁 심화\n- 저반사 표면 처리 특허 출원 증가\n\n▶ 유료 회원으로 전환하시면 전체 보고서를 보실 수 있습니다. 이번 달 말까지 30% 할인!\n수신을 원하지 않으시면 [수신거부]를 눌러 주세요.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "auto",
+   "topic": "patent",
+   "due": null
+  },
+  "note": "뉴스레터 광고. 업무 용어가 많지만 할 일 아님"
+ },
+ {
+  "id": "r23",
+  "conversation": "c18",
+  "direction": "recv",
+  "day": 3,
+  "time": "09:22",
+  "from": "강예린 <yerin.kang@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: RE: 시장 자료 요청",
+  "body": "길동님, 보내 주신 자료 잘 받았습니다. 덕분에 보고 잘 마쳤어요.\n\n강예린\n\n-----Original Message-----\nFrom: 강예린\nSent: {k1}\nTo: 홍길동\nSubject: 시장 자료 요청\n\n모니터 시장 자료 중 패널 크기별 자료를 수요일까지 보내 주시면 감사하겠습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "social",
+   "topic": "product",
+   "due": null
+  },
+  "note": "요청은 인용 원문에만 있고 새 본문은 수령·감사 인사"
+ },
+ {
+  "id": "r24",
+  "conversation": "c14",
+  "direction": "recv",
+  "day": 3,
+  "time": "10:18",
+  "from": "정우진 <woojin.jung@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "구동 전압 마진안 초안",
+  "body": "길동님, 구동 전압 마진 산출안 초안을 만들었습니다. 파일 첨부합니다.\n패널 쪽에서 보시기에 무리한 값이 있으면 의견 주세요. 주시면 반영해서 최종본으로 정리하겠습니다.\n급한 건 아닙니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "review",
+   "topic": "circuit",
+   "due": null
+  },
+  "note": "간접 검토 요청. '정리하겠습니다'는 상대의 할 일"
+ },
+ {
+  "id": "s12",
+  "conversation": "c05",
+  "direction": "sent",
+  "day": 3,
+  "time": "11:10",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "오민재 <minjae.oh@example.com>"
+  ],
+  "cc": [
+   "윤태오 <taeo.yoon@example.com>"
+  ],
+  "subject": "RE: 고주사율 패널 샘플 수량 확인 부탁드립니다",
+  "body": "민재님, 수량은 10장으로 부탁드립니다.\n샘플 사양은 주사율과 크기까지 정해졌고, 휘도와 커넥터 위치는 내부에서 계속 협의하고 있습니다.\n정리되는 대로 다시 연락드리겠습니다.",
+  "expect": {
+   "decision": "doing",
+   "purpose": "answer",
+   "topic": "vendor",
+   "due": null
+  },
+  "note": "업무 연결: 샘플 사양 협의 진행 중. 질의 답변과 진행 공유가 섞임"
+ },
+ {
+  "id": "r25",
+  "conversation": "c28",
+  "direction": "recv",
+  "day": 3,
+  "time": "11:47",
+  "from": "한지호 <jiho.han@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [
+   "김서준 <seojun.kim@example.com>",
+   "최지안 <jian.choi@example.com>"
+  ],
+  "subject": "[품질] 라인성 얼룩 불량 시료 원인 분석 협조 요청",
+  "body": "안녕하세요, 홍길동 님. 품질보증팀 한지호입니다.\n\n지난 금요일 선행 시료 입고 검사에서 라인성 얼룩이 확인되었습니다.\n현재까지 파악된 내용을 정리해 드립니다.\n\n- 발생 수량: 20장 중 3장\n- 발생 위치: 패널 하단부, 폭 약 4mm\n- 저계조 화면에서만 보이고 전원 재인가 후에도 유지됨\n- 외관 검사와 접속부 검사는 완료했으며 이상이 없었음\n\n소자 측면의 원인 분석이 필요하다고 판단되어 불량 시료 3장을 오늘 중 길동님께 전달드릴 예정입니다.\n시료를 받으시면 소자 특성을 측정해서 분석 결과를 {d8}까지 공유해 주시기 바랍니다.\n대책 회의는 {k9} 오후로 생각하고 있습니다.\n\n감사합니다.\n\n--------------------------------\n한지호 | 품질보증팀 책임\nTel. 000-0000-0000 | jiho.han@example.com\n--------------------------------\n본 메일은 지정된 수신인만을 위한 것이며 기밀 정보를 포함할 수 있습니다. 잘못 수신하신 경우 발신인에게 회신하여 알려 주시고 즉시 삭제해 주시기 바랍니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "task",
+   "topic": "quality",
+   "due": 8
+  },
+  "note": "긴 메일 + 서명·면책 문구. 회의일(9)이 아니라 분석 결과 기한(8)"
+ },
+ {
+  "id": "r26",
+  "conversation": "c22",
+  "direction": "recv",
+  "day": 3,
+  "time": "13:11",
+  "from": "박도현 <dohyun.park@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "발열맵",
+  "body": "길동님 어제 얘기한 발열맵 원본파일 좀요~",
+  "expect": {
+   "decision": "plan",
+   "purpose": "submit",
+   "topic": "thermal",
+   "due": null
+  },
+  "note": "한 줄 메일. 요청 동사가 생략된 자료 요청"
+ },
+ {
+  "id": "r27",
+  "conversation": "c30",
+  "direction": "recv",
+  "day": 3,
+  "time": "15:28",
+  "from": "인사팀 <hr@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "신유나 <yuna.shin@example.com>"
+  ],
+  "cc": [],
+  "subject": "신규 과제 책임자 과정 참석 안내",
+  "body": "안녕하세요, 인사팀입니다.\n두 분께서는 신규 과제 책임자 교육 대상자로 선정되셨습니다.\n\n일시: {k9} 13:00 ~ 17:00\n장소: 본관 2층 교육장\n\n해당 시간에 참석해 주시기 바랍니다. 준비물은 없습니다.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "meeting",
+   "topic": "admin",
+   "due": 9
+  },
+  "note": "쉬움: 지정 대상자의 교육 참석"
+ },
+ {
+  "id": "s13",
+  "conversation": "c30",
+  "direction": "sent",
+  "day": 3,
+  "time": "16:01",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "인사팀 <hr@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: 신규 과제 책임자 과정 참석 안내",
+  "body": "안녕하세요. 홍길동입니다.\n안내해 주신 교육에 참석하겠습니다. 감사합니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "schedule",
+   "topic": "admin",
+   "due": null
+  },
+  "note": "참석 회신은 ignore. '하겠습니다'가 있어도 새 할 일로 보지 않음"
+ },
+ {
+  "id": "s14",
+  "conversation": "c32",
+  "direction": "sent",
+  "day": 3,
+  "time": "16:22",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "강예린 <yerin.kang@example.com>",
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "cc": [],
+  "subject": "경쟁사 OLED 모니터 비교 분석 자료 송부",
+  "body": "안녕하세요. 홍길동입니다.\n\n경쟁사 OLED 모니터 비교 분석을 완료하여 자료를 송부드립니다.\n휘도, 반사율, 소비전력 세 항목 중심으로 정리했습니다.\n검토해 보시고 보완할 점이 있으면 말씀 부탁드립니다.",
+  "expect": {
+   "decision": "done",
+   "purpose": "deliver",
+   "topic": "product",
+   "due": null
+  },
+  "note": "업무 연결: 비교 분석 완료. 검토를 부탁해도 done"
+ },
+ {
+  "id": "r28",
+  "conversation": "c15",
+  "direction": "recv",
+  "day": 3,
+  "time": "17:05",
+  "from": "최지안 <jian.choi@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "cc": [],
+  "subject": "잔상 평가 72시간 중간 데이터 공유",
+  "body": "잔상 평가 72시간 시점 데이터를 공유 폴더에 올렸습니다.\n현재까지 특이사항은 없습니다. 참고용이라 회신은 안 하셔도 됩니다.\n최종 데이터는 시험이 끝나면 다시 공유드리겠습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "share",
+   "topic": "evaluation",
+   "due": null
+  },
+  "note": "부정 표현: 회신 불필요, 참고용"
+ },
+ {
+  "id": "r29",
+  "conversation": "c21",
+  "direction": "recv",
+  "day": 3,
+  "time": "18:40",
+  "from": "Mia Laurent <mia.laurent@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "이하윤 <hayun.lee@example.com>"
+  ],
+  "cc": [],
+  "subject": "FYI: conference summary",
+  "body": "Hi all,\n\nPlease find attached my short summary of the display conference sessions on tandem emission structures.\nNo action needed from your side. Just sharing for your reference.\n\nMia",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "share",
+   "topic": "patent",
+   "due": null
+  },
+  "note": "쉬움: 영어 공유. Please find attached는 요청이 아님"
+ },
+ {
+  "id": "s15",
+  "conversation": "c38",
+  "direction": "sent",
+  "day": 3,
+  "time": "19:02",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "Daniel Reed <daniel.reed@example.com>"
+  ],
+  "cc": [
+   "김서준 <seojun.kim@example.com>"
+  ],
+  "subject": "Status of the aging test",
+  "body": "Hi Daniel,\n\nA quick update on the aging test: it is still running, and we are at 300 of 500 hours.\nNo failure has been observed so far.\n\nBest regards,\nGildong",
+  "expect": {
+   "decision": "doing",
+   "purpose": "progress",
+   "topic": "evaluation",
+   "due": null
+  },
+  "note": "쉬움: 영어 진행 공유"
+ },
+ {
+  "id": "s16",
+  "conversation": "c40",
+  "direction": "sent",
+  "day": 4,
+  "time": "10:30",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "김서준 <seojun.kim@example.com>",
+   "이하윤 <hayun.lee@example.com>"
+  ],
+  "cc": [],
+  "subject": "소자 수명 시뮬레이션 현황 공유",
+  "body": "소자 수명 시뮬레이션은 5개 조건 중 3개를 돌렸고, 나머지 2개를 계산 중입니다.\n지금까지는 전류 밀도 영향이 가장 크게 나옵니다.\n참고 부탁드립니다.",
+  "expect": {
+   "decision": "doing",
+   "purpose": "progress",
+   "topic": "panel",
+   "due": null
+  },
+  "note": "일부 완료 + 나머지 진행 중. '참고 부탁'은 요청이 아님"
+ },
+ {
+  "id": "r30",
+  "conversation": "c29",
+  "direction": "recv",
+  "day": 4,
+  "time": "11:05",
+  "from": "문채원 <chaewon.moon@example.com>",
+  "to": [
+   "홍길동 <me@example.com>",
+   "김서준 <seojun.kim@example.com>",
+   "정우진 <woojin.jung@example.com>",
+   "박도현 <dohyun.park@example.com>",
+   "최지안 <jian.choi@example.com>"
+  ],
+  "cc": [],
+  "subject": "[회의록] 선행 과제 주간 회의",
+  "body": "안녕하세요. 문채원입니다. 오늘 주간 회의 내용을 공유드립니다.\n\n참석: 김서준, 홍길동, 정우진, 박도현, 최지안, 문채원\n\n1. 구동 회로\n - 전원부 소음 개선안 검토 완료 (정우진)\n - 보드 수정본을 다음 주 수요일까지 제출 (정우진)\n2. 기구\n - 방열 시트 두께 2종 시제작 요청 (박도현)\n3. 평가\n - 챔버 예약 일정 조정 필요 (최지안)\n4. 기타\n - 다음 회의는 평소와 같은 시간에 진행\n\n내용에 이상 없으시면 별도 회신은 필요 없습니다.",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "share",
+   "topic": "project",
+   "due": null
+  },
+  "note": "회의록의 할 일은 모두 다른 사람 담당. 나는 참석자 명단에만 있음"
+ },
+ {
+  "id": "s17",
+  "conversation": "c26",
+  "direction": "sent",
+  "day": 4,
+  "time": "14:37",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "임수아 <sua.lim@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: 선행 특허 조사 결과 송부 및 의견 요청",
+  "body": "수아님, 청구항 5건에 대한 차이점 의견서 첨부드립니다.",
+  "expect": {
+   "decision": "done",
+   "purpose": "deliver",
+   "topic": "patent",
+   "due": null
+  },
+  "note": "한 줄 메일. 완료 단어 없이 결과물 송부"
+ },
+ {
+  "id": "s18",
+  "conversation": "c42",
+  "direction": "sent",
+  "day": 4,
+  "time": "15:45",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "정우진 <woojin.jung@example.com>"
+  ],
+  "cc": [],
+  "subject": "RE: 소비전력 측정 조건",
+  "body": "우진님 말씀이 맞네요. 흰 화면 비율이 다르게 들어갔습니다.\n말씀하신 조건으로 소비전력을 다시 재 보고 결과 공유드릴게요.",
+  "expect": {
+   "decision": "plan",
+   "purpose": "answer",
+   "topic": "circuit",
+   "due": null
+  },
+  "note": "기한 없는 미래형 약속: 재측정 후 공유"
+ },
+ {
+  "id": "r31",
+  "conversation": "c24",
+  "direction": "recv",
+  "day": 4,
+  "time": "16:30",
+  "from": "이하윤 <hayun.lee@example.com>",
+  "to": [
+   "홍길동 <me@example.com>"
+  ],
+  "cc": [],
+  "subject": "오늘 감사했습니다",
+  "body": "길동님 덕분에 장비 세팅 금방 끝났어요. 다음에 커피 한잔 살게요! 주말 잘 보내세요 :)",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "social",
+   "topic": "etc",
+   "due": null
+  },
+  "note": "쉬움: 감사 인사"
+ },
+ {
+  "id": "s19",
+  "conversation": "c35",
+  "direction": "sent",
+  "day": 4,
+  "time": "17:20",
+  "from": "홍길동 <me@example.com>",
+  "to": [
+   "이하윤 <hayun.lee@example.com>"
+  ],
+  "cc": [],
+  "subject": "고생 많으셨어요",
+  "body": "하윤님, 이번 주 발표 준비하느라 고생 많으셨습니다. 주말 푹 쉬세요!",
+  "expect": {
+   "decision": "ignore",
+   "purpose": "social",
+   "topic": "etc",
+   "due": null
+  },
+  "note": "쉬움: 인사"
+ }
+]
