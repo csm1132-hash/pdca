@@ -128,6 +128,18 @@ class Flow(unittest.TestCase):
         right = sum(mr.analyze(m, ME, NAME).decision == m["expect"]["decision"] for m in dev)
         self.assertGreaterEqual(right / len(dev), .95)
 
+    def test_web_entry(self):
+        from pdca import web
+        web.start(str(self.root / "web"))
+        status, text = web.handle("/api/state?week=", None, "")
+        self.assertEqual((status, json.loads(text)["web"]), (200, True))
+        for name, body, want in (("task/add", {"title": "웹 업무"}, 200), ("task/add", {"title": ""}, 400), ("notify/test", {}, 400),
+                                 ("open", {"file": "../../secret.pptx"}, 400), ("nope", {}, 404)):
+            self.assertEqual(web.handle(f"/api/{name}", json.dumps(body).encode(), "application/json")[0], want, name)
+        name = json.loads(web.handle("/api/export", b"{}", "application/json")[1])["file"]
+        path = json.loads(web.handle("/api/open", json.dumps({"file": name}).encode(), "application/json")[1])["path"]
+        self.assertTrue(Path(path).is_file())
+
     def test_accept_undo(self):
         p = self.pending()
         merged, made = p["OLED 잔상 평가 결과 보고서 송부"], p["패널사 기술 교류회 참석 요청"]

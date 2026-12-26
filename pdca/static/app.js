@@ -288,7 +288,7 @@ function pptModal(i) {
     const r = await act('export', { week: S.week.start });
     if (!r) return;
     closeModal();
-    toast(`${r.file} (${r.slides}장)을 만들었습니다.`, { actions: [['열기', () => openFile(r.file)], ['폴더', () => openFile()]] });
+    toast(`${r.file} (${r.slides}장)을 만들었습니다.`, { actions: S.web ? [['내려받기', () => openFile(r.file)]] : [['열기', () => openFile(r.file)], ['폴더', () => openFile()]] });
   };
   const copy = async () => {
     const names = (list) => goals(list).map((t) => t.title).join(', ') || '없음', bullets = (list, key) => list.map((t) => `• ${key === 'result' ? `[${STATUS[t.status]}] ` : t.priority ? '[핵심] ' : ''}${t.title} (${span(t, '–')}) ${t[key] || ''}`.trim());
@@ -321,18 +321,18 @@ function settingsModal() {
   const reset = (demo) => confirmModal(demo ? '가상 데이터로 다시 시작할까요?' : '모두 비우고 실제로 사용할까요?', '지금까지 입력한 업무와 메일 후보가 모두 지워집니다. 만든 PPT 파일은 남습니다.', demo ? '지우고 다시 시작' : '모두 비우기',
     () => { week = ''; opened.clear(); act('reset', { demo }, demo ? '가상 데이터를 새로 넣었습니다.' : '비웠습니다. 이번 주 업무부터 적어 주세요.'); });
   modal('설정', [
-    h('form', { class: 'group', onsubmit: (e) => { e.preventDefault(); act('settings', { ...values(f), notify_on: on.checked ? '1' : '0' }, '설정을 저장했습니다.'); } }, h('h3', 'title', '작성자와 알림'),
+    h('form', { class: 'group', onsubmit: (e) => { e.preventDefault(); act('settings', { ...values(f), notify_on: on.checked ? '1' : '0' }, '설정을 저장했습니다.'); } }, h('h3', 'title', S.web ? '작성자' : '작성자와 알림'),
       field('내 메일 주소 (여러 개면 쉼표로 구분)', f.me = input(s.me, { placeholder: 'name@company.com' })),
-      h('div', 'pair', field('부서', f.dept = input(s.dept, { required: true })), field('이름', f.name = input(s.name, { required: true }))), h('div', 'pair', field('아침 계획 알림', time('morning')), field('퇴근 전 실적 알림', time('evening'))),
-      h('label', 'row sm', on, '평일에 Windows 알림 받기'), s.notify_error && h('p', 'sm muted', `최근 알림 실패: ${s.notify_error} 대신 앱 화면을 띄웠습니다.`),
-      h('div', 'row tight wrap', pill('설정 저장', null, 'main'), pill('아침 알림 시험', () => test('morning')), pill('퇴근 전 알림 시험', () => test('evening')))),
+      h('div', 'pair', field('부서', f.dept = input(s.dept, { required: true })), field('이름', f.name = input(s.name, { required: true }))), !S.web && h('div', 'pair', field('아침 계획 알림', time('morning')), field('퇴근 전 실적 알림', time('evening'))),
+      !S.web && h('label', 'row sm', on, '평일에 Windows 알림 받기'), s.notify_error && h('p', 'sm muted', `최근 알림 실패: ${s.notify_error} 대신 앱 화면을 띄웠습니다.`),
+      h('div', 'row tight wrap', pill('설정 저장', null, 'main'), !S.web && [pill('아침 알림 시험', () => test('morning')), pill('퇴근 전 알림 시험', () => test('evening'))])),
     h('div', 'group', h('h3', 'title', 'PPT 양식'), h('p', 'sm muted', S.custom_template ? '올려 주신 양식을 쓰고 있습니다.' : '기본 양식을 쓰고 있습니다. 회사 양식의 칸에 {{실적.업무}} 같은 표시를 적어 올리면 그대로 채웁니다. 표시 목록은 README에 있습니다.'), file,
       S.custom_template && h('div', 'row', pill('기본 양식으로 되돌리기', async () => { if (await act('template/reset', {}, '기본 양식으로 되돌렸습니다.')) settingsModal(); }))),
-    h('div', 'group', h('div', 'row between', h('h3', 'title', '만든 PPT'), pill('폴더 열기', () => openFile(), '', 'folder_open')), S.files.length ? S.files.map((n) => h('div', 'row between sm', h('span', 'min0', n), ibtn('open_in_new', `${n} 열기`, () => openFile(n)))) : h('p', 'sm muted', '아직 만든 PPT가 없습니다.')),
+    h('div', 'group', h('div', 'row between', h('h3', 'title', '만든 PPT'), !S.web && pill('폴더 열기', () => openFile(), '', 'folder_open')), S.files.length ? S.files.map((n) => h('div', 'row between sm', h('span', 'min0', n), ibtn(S.web ? 'download' : 'open_in_new', `${n} ${S.web ? '내려받기' : '열기'}`, () => openFile(n)))) : h('p', 'sm muted', '아직 만든 PPT가 없습니다.')),
     h('div', 'group', h('h3', 'title', '데이터'), s.demo_today ? [h('p', 'sm muted', '가상 데이터로 체험 중입니다. 기준일을 바꾸고 메일을 가져오면 그날까지의 가상 메일이 들어옵니다.'),
       h('div', 'row', base, pill('기준일 바꾸기', () => { if (base.value) { week = ''; act('settings', { demo_today: base.value }, '기준일을 바꿨습니다.'); } }, 'stay'))] : h('p', 'sm muted', '실제 날짜로 사용 중입니다.'),
       h('div', 'row tight wrap', pill('가상 데이터로 다시 시작', () => reset(true)), pill('모두 비우고 실제로 사용', () => reset(false))),
-      h('p', 'label muted', `저장 위치: ${S.home}`), h('p', 'label muted', `앱 ${S.version}, 메일 분류 기준 ${S.rules_version}`)),
+      h('p', 'label muted', S.web ? '이 브라우저에만 저장됩니다. 인터넷 사용 기록과 사이트 데이터를 지우면 업무도 지워집니다.' : `저장 위치: ${S.home}`), h('p', 'label muted', `앱 ${S.version}, 메일 분류 기준 ${S.rules_version}`)),
   ]);
 }
 /* 처음 쓰는 사람에게 작성자 정보를 받는다 */
@@ -345,7 +345,7 @@ function startModal() {
     closeModal();
     toast(demo ? '가상 데이터로 둘러보세요. 설정에서 언제든 비울 수 있습니다.' : '이번 주 업무부터 적어 주세요.');
   };
-  modal('주간 PDCA 시작하기', h('form', { class: 'form', onsubmit: (e) => { e.preventDefault(); begin(true); } }, h('p', 'sm muted', 'PPT에 들어갈 정보입니다. 이 PC에만 저장되고 나중에 설정에서 바꿀 수 있습니다.'),
+  modal('주간 PDCA 시작하기', h('form', { class: 'form', onsubmit: (e) => { e.preventDefault(); begin(true); } }, h('p', 'sm muted', 'PPT에 들어갈 정보입니다. ' + (S.web ? '이 브라우저에만 저장되고 서버로 보내지 않습니다.' : '이 PC에만 저장됩니다.') + ' 나중에 설정에서 바꿀 수 있습니다.'),
     h('div', 'pair', field('부서', f.dept), field('이름', f.name)), field('내 메일 주소 (나에게 온 요청을 가려낼 때 씁니다)', f.me),
     h('div', 'row end wrap', pill('빈 상태로 시작', () => begin(false)), pill('가상 데이터로 둘러보기', null, 'main'))));
 }

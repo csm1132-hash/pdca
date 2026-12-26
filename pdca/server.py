@@ -13,7 +13,7 @@ from .store import Invalid, Store
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).parent / "static"
-TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf"}
+TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf", ".svg": "image/svg+xml"}
 PPTX = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 LIMIT = 50 * 1024 * 1024
 

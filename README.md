@@ -1,9 +1,18 @@
 # 주간 PDCA
 
-매일 업무를 기록하면 금주 실적과 차주 계획 PPT를 만들어 주는 앱입니다. 자기 PC에서만 돌아가고, 외부 서버와 LLM을 쓰지 않습니다.
+매일 업무를 기록하면 금주 실적과 차주 계획 PPT를 만들어 주는 앱입니다. 외부 서버에 업무를 저장하지 않고 LLM도 쓰지 않습니다.
 
-## 시작하기
-1. 받은 zip의 압축을 풉니다. zip 안에서 바로 실행하면 열리지 않습니다.
+| | 웹 버전 | PC용 앱 |
+|---|---|---|
+| 여는 법 | https://pdca-weekly.vercel.app | zip을 받아 `start.bat` 실행 |
+| 설치 | 없음 | Python 3.10 이상 |
+| 데이터 위치 | 쓰는 브라우저 안 | 내 PC |
+| 알림, Outlook 연결(예정) | 안 됨 | 됨 |
+
+웹 버전의 업무는 그 브라우저에만 남습니다. 인터넷 사용 기록과 사이트 데이터를 지우거나 다른 PC에서 열면 보이지 않습니다. 두 버전의 데이터는 서로 옮겨지지 않습니다.
+
+## PC용 앱 시작하기
+1. [Releases](https://github.com/csm1132-hash/pdca/releases/latest)에서 zip을 받아 압축을 풉니다. zip 안에서 바로 실행하면 열리지 않습니다.
 2. `start.bat`을 더블클릭합니다. Python 3.10 이상이 필요하고, 처음 한 번은 준비에 1분쯤 걸립니다.
 3. 브라우저가 열리면 부서와 이름을 적습니다. 주소는 http://127.0.0.1:8765 입니다.
 
@@ -41,5 +50,6 @@
 - 메일 분류 채점: `python -X utf8 tools/evaluate_mail.py dev`
 - 분류 기준: `rules/mail_rules.json`을 고치고 `python -X utf8 tools/make_criteria_doc.py`로 기준서를 갱신합니다.
 - 배포 zip: `python -X utf8 tools/make_release.py`. 인터넷 없이 설치하려면 `--wheels 3.11 3.13`처럼 Python 버전을 적습니다.
+- 웹 버전: `python -X utf8 tools/make_web.py`로 만들고 `vercel deploy build/web --prod`로 올립니다.
 - Outlook 연결(다음 단계): `pdca/mail_source.py`와 같은 형식의 클래스를 만들고 `Store.source()`에서 고릅니다.
 - 글꼴(Noto Sans KR, IBM Plex Mono)은 OFL, 아이콘(Material Symbols)은 Apache 2.0 라이선스입니다.
